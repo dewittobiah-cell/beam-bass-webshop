@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://tobiah.home.dewitjes.net/webshop/sitemap.xml

@@ -1,0 +1,56 @@
+# Blokkeer rechtstreekse toegang tot het configuratiebestand
+<Files "config.php">
+    Require all denied
+</Files>
+
+# Blokkeer rechtstreekse toegang tot documenten die niet voor bezoekers bedoeld zijn
+<FilesMatch "\.(docx|xlsx|txt|sql|bak|md)$">
+    Require all denied
+</FilesMatch>
+# ... behalve robots.txt (moet leesbaar zijn voor zoekmachines)
+<Files "robots.txt">
+    Require all granted
+</Files>
+
+# Geen directory listing
+Options -Indexes
+
+# Eigen foutpagina voor niet-bestaande adressen
+ErrorDocument 404 /webshop/404.php
+
+# ---------------------------------------------------------------------------
+# Security-headers
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # HSTS alleen als het request al over HTTPS loopt (anders breekt het plain HTTP)
+    <If "%{HTTPS} == 'on'">
+        Header always set Strict-Transport-Security "max-age=31536000"
+    </If>
+    # Basis-CSP: eigen scripts/styles, Google Fonts en Matomo toestaan zonder
+    # de site te breken. De Matomo-host moet in sync blijven met MATOMO_URL
+    # in config.php. Scripts laden als externe bestanden (js/*.js, js/*.php)
+    # en events lopen via delegatie in js/bb-events.js (data-bb-action), dus
+    # script-src heeft GEEN 'unsafe-inline' nodig. Ook style-src niet meer
+    # (2026-12-12): geen style="..." of <style> in de HTML; stijlen staan in
+    # css/*.css en admin/*.css. Dynamische stijlen via JS (el.style.x = ...)
+    # blijven toegelaten. Zet dus nooit meer een style-attribuut in de HTML.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.beamandbass.be; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://analytics.beamandbass.be; connect-src 'self' https://analytics.beamandbass.be; media-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+    # Browserfuncties die de site niet gebruikt uitzetten (ook voor ingesloten inhoud)
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+    # Geen andere site mag dit venster via window.opener manipuleren
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+
+# Dynamische sitemap als /sitemap.xml serveren (sitemap.php)
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Git-repository en verborgen bestanden (.git/, .gitignore, .claude/, .vibe/)
+# nooit via de website tonen: de broncode staat op GitHub, niet publiek hier.
+RedirectMatch 404 /\.(git|claude|vibe)(/|$)
+<FilesMatch "^\.git">
+    Require all denied
+</FilesMatch>

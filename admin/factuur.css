@@ -1,0 +1,35 @@
+﻿/* Admin-factuur (admin/factuur.php) - uit het inline <style>-blok gehaald voor de CSP (style-src zonder 'unsafe-inline') */
+@page {
+    size: A4;
+    margin: 20mm;
+}
+body { font-family: sans-serif; padding: 40px; }
+.invoice-box { max-width: 800px; margin: auto; border: 1px solid #eee; padding: 30px; }
+.header { display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 20px; }
+table { width: 100%; text-align: left; margin-top: 20px; border-collapse: collapse; }
+thead { display: table-header-group; }
+tbody tr { page-break-inside: avoid; break-inside: avoid; }
+th { background: #f8f8f8; padding: 10px; }
+td { padding: 10px; border-bottom: 1px solid #eee; }
+.total { text-align: right; font-weight: bold; font-size: 1.2em; }
+
+/* Enkel van toepassing bij het afdrukken / opslaan als PDF */
+@media print {
+    .no-print { display: none; }
+    body { padding: 0; }
+    .invoice-box { border: none; box-shadow: none; padding: 0; max-width: none; margin: 0; }
+    .header,
+    .klant-info,
+    .footer-note {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+}
+
+/* Vroegere inline style-attributen */
+.status-gefactureerd { color: green; font-weight: bold; }
+.inline-form { display: inline; }
+.waarschuwing-geannuleerd { color: #b91c1c; font-weight: bold; }
+.rechts { text-align: right; }
+.klant-info { margin-top: 30px; }
+.footer-note { margin-top: 50px; font-size: 0.8em; color: #777; }

@@ -1,0 +1,9 @@
+# Afbeeldingen (o.a. productfoto-uploads in image/products/):
+# voer hier nooit PHP of andere scripts uit en geen directory listing.
+<FilesMatch "\.(php\d?|phtml|phar|pht|cgi|pl|py|sh)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>

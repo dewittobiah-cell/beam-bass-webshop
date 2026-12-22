@@ -1,0 +1,9 @@
+# Geüploade bestanden zijn uitsluitend afbeeldingen en video's (uploads/videos/, hero op de homepagina):
+# voer hier nooit PHP (of andere scripts) uit en geen directory listing.
+<FilesMatch "\.(php|phtml|phar|cgi|pl)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>

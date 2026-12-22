@@ -1,0 +1,33 @@
+/* Checklist per bestelling (admin/checklist.php) - apart bestand wegens de CSP */
+@page { size: A4; margin: 15mm; }
+body { font-family: sans-serif; color: #0f172a; background: #fff; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.5; }
+h1 { font-size: 1.5em; margin: 0 0 10px; }
+h2 { font-size: 1.05em; margin: 20px 0 6px; }
+a { color: inherit; }
+.werkbalk { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+.werkbalk button { background: #f59e0b; color: #0f172a; border: 0; border-radius: 6px; padding: 10px 16px; font-weight: bold; cursor: pointer; }
+.werkbalk button:hover { background: #fbbf24; }
+.checklist { border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+.waarschuwing { color: #b91c1c; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #cbd5e1; }
+th { border-bottom: 2px solid #0f172a; }
+th.vink, td.vink { text-align: center; }
+input[type="checkbox"] { width: 20px; height: 20px; vertical-align: middle; }
+.controles { display: flex; flex-wrap: wrap; gap: 0 40px; }
+.controles label { display: block; padding: 4px 0; }
+
+@media (max-width: 640px) {
+    body { padding: 10px; }
+    .checklist { padding: 12px; }
+    th, td { padding: 8px 4px; font-size: 0.85em; }
+}
+
+@media print {
+    .no-print { display: none; }
+    body { padding: 0; max-width: none; }
+    .checklist { border: 0; padding: 0; margin: 0; }
+    .checklist + .checklist { break-before: page; }
+    thead { display: table-header-group; }
+    tr, .controles > div { break-inside: avoid; }
+}

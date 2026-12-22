@@ -1,0 +1,318 @@
+/* ============================================================
+   Beam & Bass - beheerdashboard
+   Zelfde palet als de website (css/stylesheet.css): donkere
+   slate-basis met amber als accent.
+   ============================================================ */
+:root {
+	--bg-page: #0b1220;
+	--surface: #0f172a;
+	--surface-2: #1e293b;
+	--border: #334155;
+	--text: #e2e8f0;
+	--text-muted: #94a3b8;
+	--accent: #f59e0b;
+	--accent-hover: #fbbf24;
+	--ok: #22c55e;
+	--warn: #f59e0b;
+	--danger: #ef4444;
+	--radius: 5px; /* huisstijl: hoeken nooit ronder dan 5px */
+}
+
+* { box-sizing: border-box; }
+
+body {
+	font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	margin: 0;
+	line-height: 1.6;
+	background: var(--bg-page);
+	color: var(--text);
+}
+
+a { color: var(--accent-hover); text-decoration: none; }
+a:hover { color: #fff; }
+
+h1, h2, h3, h4 { color: #f8fafc; }
+h2 { margin-top: 28px; font-size: 1.2rem; }
+
+.muted { color: var(--text-muted); font-size: 0.9em; }
+.accent { color: var(--accent-hover); font-weight: 600; }
+.center { text-align: center; }
+.klein { font-size: 0.82em; display: inline-flex; align-items: center; gap: 4px; }
+
+/* --- Kop + navigatie --- */
+header {
+	background: var(--surface);
+	border-bottom: 1px solid var(--border);
+	padding: 0.8rem 1rem;
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+}
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	align-items: center;
+}
+nav > div,
+nav > a.nav-link {
+	text-decoration: none;
+	cursor: pointer;
+	padding: 6px 12px;
+	border-radius: 5px;
+	font-weight: 600;
+	font-size: 0.92em;
+	color: var(--text);
+	transition: background 0.15s ease;
+}
+nav > div:hover,
+nav > a.nav-link:hover { background: var(--surface-2); color: #fff; }
+.nav-badge {
+	display: inline-block;
+	min-width: 20px;
+	padding: 0 6px;
+	border-radius: 5px;
+	background: var(--accent);
+	color: #0f172a;
+	font-size: 0.75em;
+	text-align: center;
+}
+.header-meta { font-size: 0.85em; color: var(--text-muted); padding-top: 6px; }
+.header-meta strong { color: #fff; }
+
+/* Dashboard: navigatie als vaste zijbalk links (vanaf 721px; op smartphones blijft ze bovenaan) */
+@media (min-width: 721px) {
+	body.admin-zijbalk { padding-left: 220px; }
+	body.admin-zijbalk header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		width: 220px;
+		overflow-y: auto;
+		border-bottom: none;
+		border-right: 1px solid var(--border);
+		padding: 1rem 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	body.admin-zijbalk nav { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+	body.admin-zijbalk .header-meta { border-top: 1px solid var(--border); padding-top: 12px; }
+}
+
+/* FAQ-tabel: brede tekstvakken */
+.faq-tabel textarea { width: 100%; min-width: 180px; min-height: 90px; }
+
+/* --- Secties (één tegelijk zichtbaar) --- */
+section {
+	padding: 30px 20px;
+	max-width: 1200px;
+	margin: auto;
+	display: none;
+}
+section.active { display: block; }
+
+.container, .form-section, .kaart {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 18px;
+	margin-bottom: 20px;
+}
+.kaart-kop { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+
+/* --- Meldingen --- */
+.msg { max-width: 1160px; margin: 12px auto; padding: 10px 14px; border-radius: var(--radius); font-weight: 600; }
+.msg-ok { background: rgba(34, 197, 94, 0.12); border: 1px solid var(--ok); color: #86efac; }
+.msg-fout { background: rgba(239, 68, 68, 0.12); border: 1px solid var(--danger); color: #fca5a5; }
+.msg-waarschuwing { background: rgba(245, 158, 11, 0.12); border: 1px solid var(--warn); color: #f59e0b; }
+section .msg { margin-left: 0; margin-right: 0; }
+
+.status-ok { color: var(--ok); font-weight: 600; }
+.status-warn { color: var(--warn); font-weight: 600; }
+
+/* --- Overzicht / KPI-tegels --- */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 10px; }
+.kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 14px;
+	color: var(--text);
+}
+a.kpi-link:hover { border-color: var(--accent); color: var(--text); }
+.kpi-label { font-size: 0.85em; color: var(--text-muted); }
+.kpi-waarde { font-size: 1.6em; font-weight: 800; color: #fff; }
+.kpi-aandacht { color: var(--warn); }
+.kpi-sub { font-size: 0.78em; color: var(--text-muted); }
+
+/* --- Formulieren --- */
+input[type="number"], input[type="text"], input[type="date"], input[type="email"], input[type="file"], select, textarea {
+	padding: 6px 8px;
+	background: var(--bg-page);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 5px;
+	font: inherit;
+	font-size: 0.92em;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+textarea { min-height: 50px; vertical-align: top; }
+.filterbalk { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 15px; }
+.breed { width: 220px; }
+.w-80 { width: 80px; }
+.w-150 { width: 150px; }
+.w-200 { width: 200px; }
+.file-klein { max-width: 140px; font-size: 0.75em; }
+.inline-form { display: inline-block; margin: 2px 0; }
+.bb-verborgen-knop { display: none; }
+
+button, .btn, .btn-add, .btn-update, .btn-delete {
+	display: inline-block;
+	padding: 6px 12px;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.88em;
+	font-weight: 600;
+	text-decoration: none;
+	color: #fff;
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+}
+button:hover, .btn:hover { border-color: var(--accent); color: #fff; }
+.btn-add, .btn-update { background: var(--accent); border-color: var(--accent); color: #0f172a; }
+.btn-add:hover, .btn-update:hover { background: var(--accent-hover); color: #0f172a; }
+.btn-delete { background: transparent; border-color: var(--danger); color: #fca5a5; }
+.btn-delete:hover { background: var(--danger); color: #fff; }
+
+/* --- Tabellen --- */
+.producttable, .listtable { width: 100%; border-collapse: collapse; margin-top: 10px; }
+/* Tabel nooit breder dan zijn kader: velden schalen mee met de kolom, anders horizontaal scrollen binnen het kader */
+.tabel-wrap { width: 100%; overflow-x: auto; }
+.tabel-wrap > .producttable, .tabel-wrap > .listtable { margin-top: 0; }
+.producttable td input:not([type="checkbox"]):not([type="hidden"]),
+.producttable td select,
+.producttable td textarea { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.producttable td input[type="number"] { min-width: 64px; }
+.producttable td input[type="file"] { font-size: 0.75em; }
+.producttable td .inline-form { display: block; }
+.producttable td .inline-form button { width: 100%; }
+th, td { padding: 9px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
+tbody tr:hover { background: rgba(245, 158, 11, 0.06); }
+.rij-geannuleerd { opacity: 0.6; }
+.rij-lopend { background: rgba(245, 158, 11, 0.10); }
+.thumb { width: 44px; height: 30px; object-fit: cover; border-radius: 3px; display: block; margin-bottom: 3px; }
+
+.order-details { margin-top: 6px; }
+.order-details summary { cursor: pointer; color: var(--accent-hover); font-size: 0.88em; }
+.order-details-body { margin-top: 6px; padding: 10px; background: var(--bg-page); border: 1px solid var(--border); border-radius: 5px; font-size: 0.9em; min-width: 260px; }
+.mini-tabel { border-collapse: collapse; margin: 6px 0; }
+.mini-tabel td { border: none; padding: 2px 8px 2px 0; }
+
+/* --- Paginering --- */
+.pagination { margin-top: 15px; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.pagina-huidig { padding: 6px 10px; border: 1px solid var(--accent); border-radius: 5px; }
+
+@media (max-width: 720px) {
+	section { padding: 20px 10px; }
+	.producttable, .listtable { display: block; overflow-x: auto; }
+}
+
+/* ---------- Tweestapsverificatie (admin/beveiliging.php) ---------- */
+.beveiliging-pagina { max-width: 640px; }
+.beveiliging-pagina input[type="text"],
+.beveiliging-pagina input[type="password"] { display: block; margin: 0 0 10px; max-width: 280px; width: 100%; }
+.beveiliging-qr { width: 200px; height: 200px; background: #fff; padding: 8px; border-radius: var(--radius); margin: 10px 0; }
+.beveiliging-qr svg { width: 100%; height: 100%; display: block; }
+.totp-geheim { font-family: Consolas, monospace; font-size: 1.1rem; letter-spacing: 0.08em; color: var(--accent); }
+
+.status-geannuleerd { color: #f87171; font-weight: bold; }
+
+/* ---------- Vroegere inline style-attributen (automatisch omgezet, CSP style-src zonder 'unsafe-inline') ---------- */
+.st-1 { font-size:0.9em !important; color:#666 !important; }
+.st-2 { display:flex !important; gap:12px !important; flex-wrap:wrap !important; align-items:end !important; }
+.st-3 { width:220px !important; }
+.st-4 { margin:0 !important; }
+.st-5 { background: #1e293b !important; padding: 20px !important; border-radius: 5px !important; color: white !important; max-width: 800px !important; margin: 20px 0 !important; }
+.st-6 { margin-bottom: 20px !important; }
+.st-7 { margin: 10px 0 !important; }
+.st-8 { padding: 8px 15px !important; background: var(--accent) !important; color: #0f172a !important; border: none !important; border-radius: 4px !important; cursor: pointer !important; }
+.st-9 { display: flex !important; gap: 10px !important; flex-wrap: wrap !important; }
+.st-10 { position: relative !important; width: 150px !important; }
+.st-11 { width: 150px !important; height: 100px !important; object-fit: cover !important; border-radius: 4px !important; }
+.st-12 { display: block !important; width:100% !important; text-align: center !important; background: red !important; color: white !important; border: none !important; padding: 5px !important; border-radius: 4px !important; margin-top: 5px !important; cursor:pointer !important; }
+.st-13 { background: #1e293b !important; padding: 20px !important; border-radius: 5px !important; color: white !important; max-width: 1100px !important; margin: 20px 0 !important; }
+.st-14 { color: var(--text-muted) !important; margin-top: 0 !important; }
+.st-15 { color: var(--text-muted) !important; }
+.st-16 { width: 180px !important; }
+.st-17 { width: 160px !important; height: 90px !important; object-fit: cover !important; display: block !important; background: #000 !important; border-radius: 4px !important; }
+.st-18 { font-size: 0.85em !important; }
+.st-19 { width: 90px !important; }
+.st-20 { width: 100px !important; }
+.st-21 { width: 70px !important; text-align: center !important; }
+.st-22 { width: 150px !important; }
+.st-23 { margin-top: 6px !important; }
+.st-24 { margin-bottom:15px !important; display:flex !important; gap:12px !important; flex-wrap:wrap !important; align-items:end !important; }
+.st-25 { margin-top:15px !important; display:flex !important; gap:5px !important; flex-wrap:wrap !important; align-items:center !important; }
+.st-26 { padding:0 5px !important; }
+.st-27 { padding:6px 10px !important; border:1px solid #333 !important; border-radius:4px !important; }
+.st-28 { color:#ef4444 !important; font-weight:bold !important; }
+.st-29 { display:flex !important; gap:12px !important; flex-wrap:wrap !important; align-items:end !important; margin-bottom:20px !important; }
+.st-30 { text-transform:uppercase !important; }
+.st-31 { font-weight:normal !important; }
+.st-32 { display:inline !important; }
+.st-33 { color:#ef4444 !important; }
+.st-34 { max-width:700px !important; margin-bottom:30px !important; }
+.st-35 { margin-bottom:10px !important; }
+.st-36 { width:100% !important; max-width:500px !important; }
+.st-37 { width:100% !important; max-width:600px !important; }
+.st-38 { color:#22c55e !important; font-weight:bold !important; }
+.st-39 { color:#94a3b8 !important; }
+.st-40 { display:flex !important; gap:6px !important; }
+.st-41 { background: #1e293b !important; padding: 20px !important; border-radius: 5px !important; color: white !important; max-width: 900px !important; margin: 20px 0 !important; }
+.st-42 { color:#94a3b8 !important; font-size:0.9em !important; margin-top:6px !important; }
+.st-43 { margin-bottom:30px !important; }
+.st-44 { display:flex !important; gap:12px !important; flex-wrap:wrap !important; align-items:end !important; margin-bottom:10px !important; }
+.st-45 { width:80px !important; }
+.st-46 { width:90px !important; }
+.st-47 { padding:6px !important; }
+.st-48 { width:440px !important; height:60px !important; }
+.st-49 { color:#94a3b8 !important; font-weight:normal !important; }
+.st-50 { width:160px !important; }
+.st-51 { margin:18px 0 6px !important; }
+.st-52 { display:flex !important; flex-direction:column !important; gap:8px !important; }
+.st-53 { background: #334155 !important; color:#fff !important; border:none !important; padding:8px 12px !important; border-radius:5px !important; cursor:pointer !important; margin-top:10px !important; }
+.st-54 { margin-top:12px !important; padding:10px 12px !important; background:#0f172a !important; border:1px solid #334155 !important; border-radius:5px !important; color:var(--accent) !important; font-weight:bold !important; }
+.st-55 { margin-top:14px !important; display:flex !important; gap:8px !important; align-items:center !important; }
+.st-56 { display:flex !important; flex-direction:column !important; gap:14px !important; }
+.st-57 { background:#0f172a !important; border:1px solid #334155 !important; border-radius:5px !important; padding:14px !important; }
+.st-58 { display:flex !important; justify-content:space-between !important; gap:10px !important; flex-wrap:wrap !important; }
+.st-59 { color:var(--accent) !important; font-size:1.05em !important; }
+.st-60 { background:rgba(40,167,69,0.2) !important; border:1px solid #28a745 !important; color:#22c55e !important; padding:3px 10px !important; border-radius:5px !important; font-size:0.8em !important; }
+.st-61 { background:rgba(220,53,69,0.15) !important; border:1px solid #dc3545 !important; color:#f87171 !important; padding:3px 10px !important; border-radius:5px !important; font-size:0.8em !important; }
+.st-62 { color:#94a3b8 !important; font-size:0.9em !important; margin:6px 0 !important; }
+.st-63 { margin:6px 0 !important; padding-left:20px !important; color:#cbd5e1 !important; font-size:0.9em !important; }
+.st-64 { color:#64748b !important; }
+.st-65 { margin:6px 0 !important; color:var(--accent) !important; font-weight:bold !important; font-size:0.95em !important; }
+.st-66 { margin:0 0 10px !important; color:#64748b !important; font-size:0.85em !important; }
+.st-67 { display:flex !important; gap:8px !important; flex-wrap:wrap !important; align-items:center !important; }
+.st-68 { background:#334155 !important; color:#fff !important; }
+.st-69 { color: var(--accent) !important; font-size: 1.1em !important; }
+.st-70 { color:green !important; font-weight:bold !important; }
+.st-71 { color:var(--accent) !important; font-weight:bold !important; }
+.st-72 { display: flex !important; gap: 8px !important; }
+
+
+/* Status kortingscodes (vroeger inline kleur) */
+.kc-status { font-weight: bold; }
+.kc-uit { color: #94a3b8; }
+.kc-gepland { color: var(--accent); }
+.kc-verlopen { color: #ef4444; }
+.kc-actief { color: #2dd4bf; }

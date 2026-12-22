@@ -1,0 +1,14 @@
+# Geheimen: databasewachtwoorden horen nooit in git
+includes/geheimen.php
+
+# Backups en oude bestanden (staan alleen op de server)
+_archief/
+
+# Uploads via het dashboard (hero-foto's en -video's); alleen de afscherming meenemen
+uploads/*
+!uploads/.htaccess
+
+# Windows-rommel en logs
+Thumbs.db
+desktop.ini
+*.log
